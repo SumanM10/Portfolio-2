@@ -1,6 +1,6 @@
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
-import { Starfield } from "./components/ui/Starfield";
+
 import { Hero } from "./components/sections/Hero";
 import { About } from "./components/sections/About";
 import { Skills } from "./components/sections/Skills";
@@ -10,7 +10,7 @@ import { Contact } from "./components/sections/Contact";
 export function App() {
   return (
     <>
-      <Starfield />
+      
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>

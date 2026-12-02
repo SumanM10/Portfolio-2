@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Hero Section — Clean Editorial Hierarchy & Framed Portrait
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--space-24) + var(--space-8));
+  padding-bottom: var(--space-16);
+}
+
+.hero__container {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: heroFadeIn 420ms var(--ease-out) both;
+}
+
+.hero__eyebrow {
+  margin-bottom: var(--space-4);
+}
+
+.hero__title {
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.hero__subheadline {
+  font-size: var(--text-h2);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text-secondary);
+  max-width: 28ch;
+  margin-bottom: var(--space-5);
+}
+
+.hero__description {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+  max-width: 48ch;
+  margin-bottom: var(--space-8);
+}
+
+/* Primary Actions */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+/* Quiet Social Links */
+.hero__socials {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-1);
+}
+
+.hero__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.hero__social-link:hover {
+  color: var(--text-primary);
+}
+
+.hero__social-arrow {
+  opacity: 0.55;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.hero__social-link:hover .hero__social-arrow {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.hero__social-sep {
+  width: 1px;
+  height: 14px;
+  background-color: var(--border-default);
+}
+
+/* Framed Portrait */
+.hero__media {
+  display: flex;
+  justify-content: center;
+  animation: heroFadeIn 480ms var(--ease-out) 60ms both;
+}
+
+.hero__frame {
+  width: 100%;
+  max-width: 372px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.hero__portrait-wrap {
+  position: relative;
+  aspect-ratio: 4 / 4.3;
+  border-radius: calc(var(--radius-xl) - var(--space-3));
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.hero__portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  filter: contrast(1.02) saturate(0.95);
+}
+
+.hero__portrait-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 42%,
+    transparent 52%,
+    rgba(8, 9, 13, 0.44) 100%
+  );
+}
+
+.hero__frame-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--space-2);
+  padding-bottom: var(--space-1);
+}
+
+.hero__caption-name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.hero__caption-role {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    min-height: min(86dvh, 780px);
+    padding-top: calc(var(--space-24) + var(--space-6));
+    padding-bottom: var(--space-16);
+  }
+
+  .hero__container {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: var(--space-16);
+  }
+
+  .hero__media {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 auto;
+  }
+}

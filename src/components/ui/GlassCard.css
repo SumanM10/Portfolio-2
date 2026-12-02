@@ -1,0 +1,19 @@
+/* ==========================================================================
+   GlassCard Spacing Modifiers
+   ========================================================================== */
+
+.glass-card--pad-none {
+  padding: 0;
+}
+
+.glass-card--pad-sm {
+  padding: var(--space-3);
+}
+
+.glass-card--pad-md {
+  padding: var(--space-5);
+}
+
+.glass-card--pad-lg {
+  padding: var(--space-8);
+}

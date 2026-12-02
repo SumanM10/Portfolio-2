@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Contact Section — Open Direct Channels + Single Glass Form Panel
+   ========================================================================== */
+
+.contact__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+/* Left: Hairline-Separated Direct Channels */
+.contact__channels {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.contact__channel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.contact__channel--link:hover {
+  border-bottom-color: var(--border-hover);
+}
+
+.contact__channel-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact__channel-value,
+.contact__email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.contact__channel-left,
+.contact__channel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.contact__channel--link:hover .contact__channel-left,
+.contact__channel-link:hover {
+  color: var(--accent-hover);
+}
+
+.contact__email-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact__pending {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.contact__pending svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.contact__arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.contact__channel--link:hover .contact__arrow {
+  color: var(--text-primary);
+  transform: translate(2px, -2px);
+}
+
+.contact__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  background-color: var(--glass-subtle-bg);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.contact__copy-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--glass-subtle-bg-hover);
+  border-color: var(--border-hover);
+}
+
+/* Right: Elevated Glass Form Panel */
+.contact__form-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.contact__form-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.contact__form-title {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.contact__form-note {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: var(--leading-normal);
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.contact__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+.contact__input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.contact__input::placeholder {
+  color: var(--text-muted);
+}
+
+.contact__input:hover {
+  border-color: var(--border-hover);
+}
+
+.contact__input:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.045);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.contact__textarea {
+  resize: vertical;
+  min-height: 116px;
+}
+
+.contact__form-footer {
+  display: flex;
+  align-items: center;
+  padding-top: var(--space-2);
+}
+
+.contact__status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  border: 1px solid var(--border-default);
+  background-color: rgba(255, 255, 255, 0.035);
+  color: var(--text-secondary);
+}
+
+.contact__status svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contact__status--info {
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.contact__status--success {
+  border-color: rgba(110, 231, 183, 0.3);
+  background-color: rgba(110, 231, 183, 0.1);
+  color: var(--status-positive);
+}
+
+.contact__status--error {
+  border-color: rgba(248, 113, 113, 0.35);
+  background-color: rgba(248, 113, 113, 0.1);
+  color: #fca5a5;
+}
+
+@media (min-width: 860px) {
+  .contact__layout {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: var(--space-12);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact__form-card {
+    padding: var(--space-5);
+  }
+}

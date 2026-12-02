@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Design Tokens — Apple Dark Glassmorphism System
+   Every token serves a structural, optical, or typographic role.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------------
+     1. Core Colour Palette
+     ------------------------------------------------------------------------ */
+  --bg-canvas: #08090D;          /* Primary deep obsidian canvas */
+  --bg-secondary: #11131A;       /* Elevated surface & recessed card base */
+  --bg-tertiary: #171A24;        /* Nested interactive control surface */
+
+  --text-primary: #F5F5F7;       /* Crisp off-white; avoids pure #FFF glare */
+  --text-secondary: #A1A1AA;     /* Balanced zinc for body copy & subtitles */
+  --text-muted: #6E7280;         /* Metadata, timestamps, subtle captions */
+
+  --accent: #8B9EFF;             /* Restrained periwinkle accent */
+  --accent-hover: #A5B4FF;       /* Subtle hover lift for links/actions */
+  --accent-soft: rgba(139, 158, 255, 0.12);
+  --accent-border: rgba(139, 158, 255, 0.28);
+
+  --status-positive: #6EE7B7;    /* Quiet indicator for availability status */
+
+  /* ------------------------------------------------------------------------
+     2. Layered Glassmorphism Surfaces
+     Three distinct optical tiers prevent nested elements from muddying.
+     ------------------------------------------------------------------------ */
+
+  /* Tier 1: Primary section cards & bento containers */
+  --glass-bg: rgba(17, 19, 26, 0.62);
+  --glass-bg-hover: rgba(23, 26, 36, 0.72);
+  --glass-blur: blur(20px) saturate(140%);
+
+  /* Tier 2: Floating navigation capsule, modals & overlays */
+  --glass-elevated-bg: rgba(20, 23, 32, 0.78);
+  --glass-elevated-blur: blur(28px) saturate(160%);
+
+  /* Tier 3: Nested pills, chips & subtle inline controls */
+  --glass-subtle-bg: rgba(255, 255, 255, 0.035);
+  --glass-subtle-bg-hover: rgba(255, 255, 255, 0.065);
+  --glass-subtle-blur: blur(12px);
+
+  /* Hairline Borders & Specular Rim Lighting */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --specular-strong: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  /* ------------------------------------------------------------------------
+     3. Shadows & Depth
+     Dark, diffused shadows separate floating glass without glowing halos.
+     ------------------------------------------------------------------------ */
+  --shadow-sm: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.72);
+
+  /* ------------------------------------------------------------------------
+     4. Typography System
+     Clean sans-serif hierarchy restrained to three intentional weights.
+     ------------------------------------------------------------------------ */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular,
+    Menlo, monospace;
+
+  /* Weights: strictly 400 / 500 / 600 for refined editorial clarity */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Type Scale */
+  --text-display: clamp(2.375rem, 4.6vw, 3.625rem);
+  --text-h1: clamp(1.75rem, 2.8vw, 2.25rem);
+  --text-h2: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-h3: 1.0625rem;
+  --text-body-lg: 1.0625rem;     /* 17px canonical Apple reading size */
+  --text-body: 0.9375rem;        /* 15px UI & card body */
+  --text-sm: 0.875rem;           /* 14px secondary metadata */
+  --text-xs: 0.75rem;            /* 12px labels, tags, eyebrows */
+
+  /* Line Heights & Tracking */
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+
+  --tracking-display: -0.032em;
+  --tracking-heading: -0.022em;
+  --tracking-body: -0.005em;
+  --tracking-eyebrow: 0.08em;
+
+  /* ------------------------------------------------------------------------
+     5. Spacing & Layout Rhythm
+     Consistent 4px/8px progression and balanced vertical breathing room.
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  --space-section: clamp(4rem, 7vw, 5.75rem);
+  --container-max: 1080px;
+  --container-prose: 62ch;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* ------------------------------------------------------------------------
+     6. Concentric Border Radii
+     Outer container radius = inner element radius + padding offset.
+     ------------------------------------------------------------------------ */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     7. Motion & Layering
+     Natural deceleration curves without bouncy overshoot.
+     ------------------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-overlay: 80;
+  --z-modal: 100;
+}

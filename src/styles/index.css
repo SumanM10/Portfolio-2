@@ -1,0 +1,4 @@
+/* Design System Entry Point — import order preserves cascade integrity */
+@import "./reset.css";
+@import "./tokens.css";
+@import "./global.css";

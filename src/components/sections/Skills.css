@@ -32,16 +32,16 @@
 }
 
 .skills__group-title {
-  font-size: var(--text-body);
+  font-size: var(--text-h3);
   font-weight: var(--weight-medium);
   color: var(--text-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
-/* Technology Cards Grid within each row */
+/* Adaptive Technology Grid within each row */
 .skills__list {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--space-3);
 }
 
@@ -90,12 +90,6 @@
   font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.45;
-}
-
-@media (min-width: 640px) {
-  .skills__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 860px) {

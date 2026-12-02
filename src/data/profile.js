@@ -7,7 +7,7 @@ export const PROFILE = {
   year: "Second-Year Student",
   eyebrow: "B.Tech CSE · 2nd Year",
   headline: "Suman Mahapatra",
-  subheadline: "Focused on software development and practical projects.",
+  subheadline: "Building reliable software from the ground up.",
   description:
     "I am a second-year B.Tech Computer Science Engineering student interested in software development and building practical projects.",
   portrait: {

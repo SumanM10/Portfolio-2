@@ -1,47 +1,47 @@
 import { useEffect, useRef } from "react";
 import "./Starfield.css";
 
-const STAR_TINTS = [
-  "245, 245, 250", // Soft white (#F5F5FA)
-  "245, 245, 250",
-  "245, 245, 250",
-  "155, 140, 255", // Electric violet (#9B8CFF)
-  "100, 139, 255", // Royal blue (#648BFF)
-  "120, 223, 255", // Soft cyan (#78DFFF)
+const STAR_COLORS = [
+  "rgb(245, 245, 250)", // Soft white (#F5F5FA)
+  "rgb(245, 245, 250)",
+  "rgb(245, 245, 250)",
+  "rgb(155, 140, 255)", // Electric violet (#9B8CFF)
+  "rgb(100, 139, 255)", // Royal blue (#648BFF)
+  "rgb(120, 223, 255)", // Soft cyan (#78DFFF)
 ];
 
 /**
- * Generates stars distributed across the viewport with varying depth, size, and tint.
+ * Generates stars distributed across the viewport with varying depth, size, and color.
  */
 function createStars(width, height) {
   const area = width * height;
-  const count = Math.max(55, Math.min(135, Math.round(area / 14500)));
+  const count = Math.max(55, Math.min(130, Math.round(area / 15000)));
 
   return Array.from({ length: count }, () => {
     const depth = 0.25 + Math.random() * 0.75; // 0.25 (far) -> 1.0 (near)
     const angle = Math.random() * Math.PI * 2;
-    const speed = (3 + Math.random() * 6) * depth;
+    const speed = (2.8 + Math.random() * 5.6) * depth;
 
     return {
       x: Math.random() * width,
       y: Math.random() * height,
-      ox: 0, // Cursor attraction offset X
-      oy: 0, // Cursor attraction offset Y
+      ox: 0,
+      oy: 0,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       radius: 0.55 + depth * 1.1,
       baseAlpha: 0.18 + depth * 0.52,
       twinklePhase: Math.random() * Math.PI * 2,
-      twinkleSpeed: 0.6 + Math.random() * 1.1,
+      twinkleSpeed: 0.6 + Math.random() * 1.05,
       depth,
-      tint: STAR_TINTS[Math.floor(Math.random() * STAR_TINTS.length)],
+      color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)],
     };
   });
 }
 
 /**
  * Lightweight interactive starfield canvas with cursor parallax, gentle attraction,
- * and subtle ambient drift on touch/mobile devices.
+ * mobile-safe resize handling, and subtle ambient drift on touch devices.
  */
 export function Starfield() {
   const canvasRef = useRef(null);
@@ -61,6 +61,7 @@ export function Starfield() {
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let stars = [];
+    let resizeTimer = 0;
 
     const pointer = {
       x: width * 0.5,
@@ -72,9 +73,9 @@ export function Starfield() {
       active: false,
     };
 
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+    const syncCanvasDimensions = (nextWidth, nextHeight, regenerateStars) => {
+      width = nextWidth;
+      height = nextHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.floor(width * dpr);
@@ -83,41 +84,55 @@ export function Starfield() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      stars = createStars(width, height);
+      if (regenerateStars || stars.length === 0) {
+        stars = createStars(width, height);
+      }
+    };
+
+    const handleResize = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        const nextWidth = window.innerWidth;
+        const nextHeight = window.innerHeight;
+        const widthChanged = Math.abs(nextWidth - width) > 2;
+        const majorHeightChange = Math.abs(nextHeight - height) > 140;
+
+        // Avoid regenerating stars on minor mobile URL-bar height changes
+        syncCanvasDimensions(
+          nextWidth,
+          nextHeight,
+          widthChanged || majorHeightChange
+        );
+      }, 150);
     };
 
     const drawFrame = (dt, timeSec) => {
       ctx.clearRect(0, 0, width, height);
 
       const isCoarse = coarsePointerQuery.matches;
-      const interactionRadius = 175;
-      const maxAttraction = 16;
+      const interactionRadius = 160;
+      const maxAttraction = 12;
 
-      // Smoothly ease normalized parallax coordinates
       pointer.normX += (pointer.targetNormX - pointer.normX) * Math.min(1, dt * 4);
       pointer.normY += (pointer.targetNormY - pointer.normY) * Math.min(1, dt * 4);
 
       for (let i = 0; i < stars.length; i += 1) {
         const star = stars[i];
 
-        // Slow continuous ambient drift
         star.x += star.vx * dt;
         star.y += star.vy * dt;
 
-        // Seamless edge wrapping with small margin
         if (star.x < -12) star.x = width + 12;
         else if (star.x > width + 12) star.x = -12;
         if (star.y < -12) star.y = height + 12;
         else if (star.y > height + 12) star.y = -12;
 
-        // Subtle cursor parallax shift
-        const parallaxX = isCoarse ? 0 : pointer.normX * star.depth * 18;
-        const parallaxY = isCoarse ? 0 : pointer.normY * star.depth * 14;
+        const parallaxX = isCoarse ? 0 : pointer.normX * star.depth * 14;
+        const parallaxY = isCoarse ? 0 : pointer.normY * star.depth * 10;
 
         let targetOx = 0;
         let targetOy = 0;
 
-        // Gentle cursor attraction within interaction radius
         if (!isCoarse && pointer.active) {
           const baseX = star.x + parallaxX;
           const baseY = star.y + parallaxY;
@@ -144,27 +159,33 @@ export function Starfield() {
           0.78 + 0.22 * Math.sin(timeSec * star.twinkleSpeed + star.twinklePhase);
         const alpha = Math.min(0.88, star.baseAlpha * twinkle);
 
-        // Soft micro-halo only on brighter foreground stars
+        ctx.fillStyle = star.color;
+
         if (star.radius > 1.35) {
+          ctx.globalAlpha = alpha * 0.14;
           ctx.beginPath();
           ctx.arc(drawX, drawY, star.radius * 2.4, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${star.tint}, ${(alpha * 0.14).toFixed(3)})`;
           ctx.fill();
         }
 
+        ctx.globalAlpha = alpha;
         ctx.beginPath();
         ctx.arc(drawX, drawY, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${star.tint}, ${alpha.toFixed(3)})`;
         ctx.fill();
       }
+
+      ctx.globalAlpha = 1;
     };
 
-    resize();
+    syncCanvasDimensions(width, height, true);
 
     if (reducedMotionQuery.matches) {
       drawFrame(0, 0);
-      window.addEventListener("resize", resize);
-      return () => window.removeEventListener("resize", resize);
+      window.addEventListener("resize", handleResize);
+      return () => {
+        if (resizeTimer) window.clearTimeout(resizeTimer);
+        window.removeEventListener("resize", handleResize);
+      };
     }
 
     const onPointerMove = (event) => {
@@ -204,14 +225,15 @@ export function Starfield() {
 
     rafId = window.requestAnimationFrame(loop);
 
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", handleResize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("mouseleave", onPointerLeave);
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("mouseleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);

@@ -42,7 +42,7 @@
 
 .social-icon-btn:hover,
 .social-icon-btn:focus-visible {
-  transform: translateY(-2px);
+  transform: scale(1.04);
   box-shadow: var(--specular-strong), var(--shadow-md);
 }
 
@@ -105,10 +105,16 @@
     transform var(--duration-fast) var(--ease-out);
 }
 
-.social-icon-btn:hover::after,
 .social-icon-btn:focus-visible::after {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-icon-btn:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

@@ -137,62 +137,58 @@ export function Contact() {
         />
 
         <div className="contact__layout">
-          {/* Left: Frosted Glass Direct Channels Panel */}
+          {/* Left: Open-Canvas Editorial Channels (selective glass contrast) */}
           <Reveal>
-            <GlassCard padding="lg" className="contact__channels-card">
-              <div className="contact__channels">
-                <div className="contact__channel">
-                  <span className="contact__channel-label">Email</span>
-                  {hasEmail ? (
-                    <div className="contact__email-row">
-                      <a
-                        href={`mailto:${emailAddress}`}
-                        className="contact__channel-link"
-                      >
-                        <Mail size={16} aria-hidden="true" />
-                        <span className="contact__email-text">{emailAddress}</span>
-                      </a>
-
-                      <button
-                        type="button"
-                        className="contact__copy-btn"
-                        onClick={handleCopyEmail}
-                        aria-label={
-                          copied ? "Email address copied" : "Copy email address"
-                        }
-                      >
-                        {copied ? (
-                          <Check size={14} aria-hidden="true" />
-                        ) : (
-                          <Copy size={14} aria-hidden="true" />
-                        )}
-                        <span>{copied ? "Copied" : "Copy"}</span>
-                      </button>
-                    </div>
-                  ) : (
-                    <p className="contact__pending">
+            <div className="contact__channels">
+              <div className="contact__channel">
+                <span className="contact__channel-label">Direct Email</span>
+                {hasEmail ? (
+                  <div className="contact__email-row">
+                    <a
+                      href={`mailto:${emailAddress}`}
+                      className="contact__channel-link"
+                    >
                       <Mail size={16} aria-hidden="true" />
-                      <span>
-                        Email address not added yet — provide yours to link it
-                        here.
-                      </span>
-                    </p>
-                  )}
-                </div>
+                      <span className="contact__email-text">{emailAddress}</span>
+                    </a>
 
-                <div className="contact__channel">
-                  <span className="contact__channel-label">
-                    Social &amp; Email
-                  </span>
-                  <p className="contact__social-note">
-                    Connect via GitHub, LinkedIn, Instagram, or email.
-                  </p>
-                  <div className="contact__social-bar">
-                    <SocialLinks />
+                    <button
+                      type="button"
+                      className="contact__copy-btn"
+                      onClick={handleCopyEmail}
+                      aria-label={
+                        copied ? "Email address copied" : "Copy email address"
+                      }
+                    >
+                      {copied ? (
+                        <Check size={14} aria-hidden="true" />
+                      ) : (
+                        <Copy size={14} aria-hidden="true" />
+                      )}
+                      <span>{copied ? "Copied" : "Copy"}</span>
+                    </button>
                   </div>
+                ) : (
+                  <p className="contact__pending">
+                    <Mail size={16} aria-hidden="true" />
+                    <span>
+                      Email address not added yet — share yours to display a
+                      direct link here.
+                    </span>
+                  </p>
+                )}
+              </div>
+
+              <div className="contact__channel">
+                <span className="contact__channel-label">Social Profiles</span>
+                <p className="contact__social-note">
+                  Reach out on GitHub, LinkedIn, Instagram, or via email.
+                </p>
+                <div className="contact__social-bar">
+                  <SocialLinks />
                 </div>
               </div>
-            </GlassCard>
+            </div>
           </Reveal>
 
           {/* Right: Single Elevated Glass Form Panel */}
@@ -270,7 +266,7 @@ export function Contact() {
                     variant="primary"
                     size="lg"
                     disabled={submitting}
-                    iconRight={<Send size={15} />}
+                    iconRight={<Send size={16} strokeWidth={1.75} />}
                   >
                     {submitting ? "Sending..." : "Send Message"}
                   </Button>

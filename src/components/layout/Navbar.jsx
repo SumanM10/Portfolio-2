@@ -65,6 +65,12 @@ export function Navbar() {
       }
     };
 
+    const onFocusIn = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setMobileOpen(false);
+      }
+    };
+
     const onResize = () => {
       if (window.innerWidth >= 900) {
         setMobileOpen(false);
@@ -73,11 +79,13 @@ export function Navbar() {
 
     window.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("focusin", onFocusIn);
     window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("focusin", onFocusIn);
       window.removeEventListener("resize", onResize);
     };
   }, [mobileOpen]);
@@ -99,9 +107,12 @@ export function Navbar() {
             className="navbar__brand"
             onClick={() => handleLinkClick("home")}
           >
-            <span className="navbar__logo" aria-hidden="true">
-              {PROFILE.monogram}
-            </span>
+            <img
+              src="/profile.jpeg"
+              alt=""
+              className="navbar__logo"
+              decoding="async"
+            />
             <span className="navbar__name">{PROFILE.name}</span>
           </a>
 

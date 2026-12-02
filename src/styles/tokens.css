@@ -15,7 +15,7 @@
 
   --text-primary: #F5F5FA;       /* Soft white; crisp without harsh glare */
   --text-secondary: #A1A1AA;     /* Muted grey for body copy & subtitles */
-  --text-muted: #71758A;         /* Metadata, timestamps, subtle captions */
+  --text-muted: #8B90A8;         /* Accessible muted grey (>5.5:1 on #101320) */
 
   --accent: #9B8CFF;             /* Primary accent: Electric violet */
   --accent-hover: #B1A5FF;       /* Lighter violet for hover states */
@@ -48,12 +48,12 @@
   --glass-subtle-bg-hover: rgba(24, 28, 46, 0.64);
   --glass-subtle-blur: blur(14px) saturate(140%);
 
-  /* Hairline Borders & Specular Rim Lighting */
+  /* Hairline Borders & Specular Light Reflections */
   --border-subtle: rgba(245, 245, 250, 0.08);
-  --border-default: rgba(245, 245, 250, 0.11);
-  --border-hover: rgba(155, 140, 255, 0.28);
-  --specular-top: inset 0 1px 0 rgba(245, 245, 250, 0.09);
-  --specular-strong: inset 0 1px 0 rgba(245, 245, 250, 0.15);
+  --border-default: rgba(245, 245, 250, 0.12);
+  --border-hover: rgba(155, 140, 255, 0.32);
+  --specular-top: inset 0 1px 0 rgba(245, 245, 250, 0.10);
+  --specular-strong: inset 0 1px 0 rgba(245, 245, 250, 0.18);
 
   /* ------------------------------------------------------------------------
      3. Shadows & Depth

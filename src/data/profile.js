@@ -5,11 +5,11 @@ export const PROFILE = {
   monogram: "SM",
   degree: "B.Tech Computer Science Engineering",
   year: "Second-Year Student",
-  eyebrow: "B.Tech CSE · 2nd Year",
+  eyebrow: "PORTFOLIO",
   headline: "Suman Mahapatra",
-  subheadline: "Building reliable software from the ground up.",
+  subheadline: "",
   description:
-    "I am a second-year B.Tech Computer Science Engineering student interested in software development and building practical projects.",
+    "B.Tech CSE Student | Web Developer | Open Source Enthusiast | Building Practical Projects",
   portrait: {
     src: portraitImage,
     alt: "Portrait of Suman Mahapatra",

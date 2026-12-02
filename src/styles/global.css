@@ -13,26 +13,9 @@ body {
   line-height: var(--leading-normal);
   letter-spacing: var(--tracking-body);
   overflow-x: hidden;
-
-  /* Subtle electric violet, royal blue, and soft cyan atmospheric depth */
-  background-image:
-    radial-gradient(
-      ellipse 65% 36% at 24% -6%,
-      rgba(155, 140, 255, 0.065) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 56% 32% at 76% 2%,
-      rgba(100, 139, 255, 0.045) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 44% 26% at 52% 18%,
-      rgba(120, 223, 255, 0.025) 0%,
-      transparent 70%
-    );
-  background-repeat: no-repeat;
 }
+  /* Subtle electric violet, royal blue, and soft cyan atmospheric depth */
+ 
 
 main,
 footer {

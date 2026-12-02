@@ -108,7 +108,7 @@ export function Navbar() {
             onClick={() => handleLinkClick("home")}
           >
             <img
-              src="/profile.jpeg"
+              src={`${import.meta.env.BASE_URL}profile.jpeg`}
               alt=""
               className="navbar__logo"
               decoding="async"

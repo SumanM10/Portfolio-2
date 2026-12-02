@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { NAV_LINKS, PROFILE } from "../../data/profile";
+import { NAV_LINKS } from "../../data/profile";
 import { cn } from "../../utils/cn";
 import "./Navbar.css";
 
@@ -113,7 +113,7 @@ export function Navbar() {
               className="navbar__logo"
               decoding="async"
             />
-            <span className="navbar__name">{PROFILE.name}</span>
+            <span className="navbar__name">SM</span>
           </a>
 
           <ul className="navbar__links">

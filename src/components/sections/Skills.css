@@ -1,55 +1,23 @@
 /* ==========================================================================
-   Skills Section — Architectural Specification Rows
-   Distinct from card-heavy sections: hairline-separated groups on canvas
-   with clean, translucent technology cards on the right.
+   Skills Section — Compact Unified Technology Grid
    ========================================================================== */
 
-.skills__groups {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.skills__group {
+.skills__grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
-  padding-block: var(--space-7);
-  border-bottom: 1px solid var(--border-subtle);
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-3);
 }
 
-.skills__group-label {
+.skills__item {
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  align-self: start;
-  padding-top: 4px;
-}
-
-.skills__group-icon {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.skills__group-title {
-  font-size: var(--text-h3);
-  font-weight: var(--weight-medium);
-  color: var(--text-primary);
-  letter-spacing: -0.015em;
-}
-
-/* Adaptive Technology Grid within each row */
-.skills__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space-3);
 }
 
 .skill-card {
+  width: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
+  padding: 14px var(--space-5);
   border-radius: var(--radius-md);
   transition:
     background-color var(--duration-base) var(--ease-out),
@@ -62,40 +30,23 @@
 }
 
 .skill-card__icon {
-  color: var(--text-secondary);
+  color: var(--skill-color, var(--text-secondary));
+  opacity: 0.88;
   flex-shrink: 0;
-  margin-top: 3px;
-  transition: color var(--duration-base) var(--ease-out);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 
 .skill-card:hover .skill-card__icon {
-  color: var(--accent);
-}
-
-.skill-card__info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  opacity: 1;
+  transform: scale(1.06);
 }
 
 .skill-card__name {
   font-size: var(--text-body);
   font-weight: var(--weight-medium);
   color: var(--text-primary);
-  line-height: 1.35;
-}
-
-.skill-card__role {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  line-height: 1.45;
-}
-
-@media (min-width: 860px) {
-  .skills__group {
-    grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
-    gap: var(--space-8);
-    padding-block: var(--space-8);
-  }
+  line-height: 1.3;
+  min-width: 0;
 }

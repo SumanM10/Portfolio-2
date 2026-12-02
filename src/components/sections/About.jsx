@@ -25,6 +25,10 @@ export function About() {
 
               <dl className="about__meta">
                 <div className="about__meta-item">
+                  <dt className="about__meta-label">College</dt>
+                  <dd className="about__meta-value">Kalinga Institute of Industrial Technology</dd>
+                </div>
+                <div className="about__meta-item">
                   <dt className="about__meta-label">Program</dt>
                   <dd className="about__meta-value">{PROFILE.degree}</dd>
                 </div>
@@ -35,7 +39,7 @@ export function About() {
                 <div className="about__meta-item">
                   <dt className="about__meta-label">Focus</dt>
                   <dd className="about__meta-value">
-                    Software Development &amp; Projects
+                    Software Development &amp; Web Projects
                   </dd>
                 </div>
               </dl>

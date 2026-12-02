@@ -2,8 +2,8 @@ export const ABOUT_CONTENT = {
   eyebrow: "About",
   title: "Background and focus.",
   paragraphs: [
-    "I am Suman Mahapatra, a second-year B.Tech Computer Science Engineering student. My interest in programming started with curiosity about how everyday software works, and writing code quickly became my main way to test ideas and solve problems.",
-    "Moving from introductory programming into software development showed me that I learn best by building complete projects. Working through application structure, debugging edge cases, and improving usability has taught me far more than reading syntax alone.",
-    "Outside of coursework, I spend time picking up new technologies and participating in technical communities. Talking through builds with peers and learning from other developers keeps my work practical and grounded.",
+    "I’m Suman Mahapatra, a second-year B.Tech CSE student at KIIT University who likes building practical software from scratch. What started as curiosity about how web apps work under the hood quickly turned into late-night coding sessions, debugging React components, and shipping full-stack projects.",
+    "Instead of just sticking to syntax and theory, I learn best by solving messy, real-world problems—whether that means building DataBridge to reconcile chaotic datasets, analyzing socio-economic trends with Project VISTAR, or designing a table booking platform from the ground up.",
+    "Beyond coursework, I’m active in hackathons, open-source programs like GirlScript Summer of Code, and campus tech communities. Collaborating with other builders and turning rough ideas into clean, usable interfaces is what keeps me hooked on development.",
   ],
 };

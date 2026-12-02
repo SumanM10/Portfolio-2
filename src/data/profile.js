@@ -9,24 +9,24 @@ export const PROFILE = {
   headline: "Suman Mahapatra",
   subheadline: "",
   description:
-    "B.Tech CSE Student | Web Developer | Open Source Enthusiast | Building Practical Projects",
+    "B.Tech Student • Web Developer • Problem Solver",
   portrait: {
     src: portraitImage,
     alt: "Portrait of Suman Mahapatra",
   },
-  email: "", // Add your email address here (e.g. "yourname@example.com")
+  email: "connectsuman10@gmail.com",
   socials: {
     github: {
       label: "GitHub",
-      href: "https://github.com",
+      href: "https://github.com/SumanM10",
     },
     linkedin: {
       label: "LinkedIn",
-      href: "https://linkedin.com",
+      href: "https://www.linkedin.com/in/suman-mahapatra-132656393/",
     },
     instagram: {
       label: "Instagram",
-      href: "https://instagram.com",
+      href: "https://www.instagram.com/not.sumxn/",
     },
   },
 };

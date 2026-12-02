@@ -2,7 +2,6 @@ import { ArrowRight, Mail } from "lucide-react";
 import { PROFILE } from "../../data/profile";
 import { Button } from "../ui/Button";
 import { GlassCard } from "../ui/GlassCard";
-import { SocialLinks } from "../ui/SocialLinks";
 import "./Hero.css";
 
 /**
@@ -26,30 +25,24 @@ export function Hero() {
 
           <p className="hero__description">{PROFILE.description}</p>
 
-          <div className="hero__cta-group">
-            <div className="hero__actions">
-              <Button
-                variant="primary"
-                size="lg"
-                href="#projects"
-                iconRight={<ArrowRight size={16} strokeWidth={1.75} />}
-              >
-                View Projects
-              </Button>
+          <div className="hero__actions">
+            <Button
+              variant="primary"
+              size="lg"
+              href="#projects"
+              iconRight={<ArrowRight size={16} strokeWidth={1.75} />}
+            >
+              View Projects
+            </Button>
 
-              <Button
-                variant="glass"
-                size="lg"
-                href="#contact"
-                iconLeft={<Mail size={16} strokeWidth={1.75} />}
-              >
-                Contact Me
-              </Button>
-            </div>
-
-            <div className="hero__socials">
-              <SocialLinks size="sm" platforms={["github", "linkedin"]} />
-            </div>
+            <Button
+              variant="glass"
+              size="lg"
+              href="#contact"
+              iconLeft={<Mail size={16} strokeWidth={1.75} />}
+            >
+              Contact Me
+            </Button>
           </div>
         </div>
 

@@ -45,7 +45,7 @@ export function SocialLinks({
     email: {
       id: "email",
       label: "Email",
-      tooltip: emailAddress ? `Email (${emailAddress})` : "Send Email",
+      tooltip: "Email",
       href: emailAddress ? `mailto:${emailAddress}` : "mailto:",
       external: false,
       Icon: Mail,

@@ -5,7 +5,7 @@ export const CONTACT_CONTENT = {
     "Reach out directly by email, through social profiles, or using the form.",
   formTitle: "Send a message",
   formNote:
-   // "Requires a backend API or form service endpoint configured in src/data/contact.js.",
+   "",
 };
 
 /**

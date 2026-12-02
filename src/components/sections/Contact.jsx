@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
-  ArrowUpRight,
   Check,
   CheckCircle2,
   Copy,
-  Github,
-  Linkedin,
   Mail,
   Send,
 } from "lucide-react";
@@ -16,6 +13,7 @@ import { Button } from "../ui/Button";
 import { GlassCard } from "../ui/GlassCard";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeader } from "../ui/SectionHeader";
+import { SocialLinks } from "../ui/SocialLinks";
 import "./Contact.css";
 
 const INITIAL_FORM = {
@@ -46,8 +44,6 @@ export function Contact() {
   const hasEndpoint =
     typeof CONTACT_FORM.endpoint === "string" &&
     CONTACT_FORM.endpoint.trim().length > 0;
-
-  const { github, linkedin } = PROFILE.socials;
 
   const handleCopyEmail = async () => {
     if (!hasEmail || !navigator.clipboard) return;
@@ -141,86 +137,63 @@ export function Contact() {
         />
 
         <div className="contact__layout">
-          {/* Left: Clean Hairline-Divided Direct Channels on Canvas */}
-          <div className="contact__channels">
-            <div className="contact__channel">
-              <span className="contact__channel-label">Email</span>
-              {hasEmail ? (
-                <div className="contact__email-row">
-                  <a
-                    href={`mailto:${emailAddress}`}
-                    className="contact__channel-link"
-                  >
-                    <Mail size={16} aria-hidden="true" />
-                    <span className="contact__email-text">{emailAddress}</span>
-                  </a>
+          {/* Left: Frosted Glass Direct Channels Panel */}
+          <Reveal>
+            <GlassCard padding="lg" className="contact__channels-card">
+              <div className="contact__channels">
+                <div className="contact__channel">
+                  <span className="contact__channel-label">Email</span>
+                  {hasEmail ? (
+                    <div className="contact__email-row">
+                      <a
+                        href={`mailto:${emailAddress}`}
+                        className="contact__channel-link"
+                      >
+                        <Mail size={16} aria-hidden="true" />
+                        <span className="contact__email-text">{emailAddress}</span>
+                      </a>
 
-                  <button
-                    type="button"
-                    className="contact__copy-btn"
-                    onClick={handleCopyEmail}
-                    aria-label={
-                      copied ? "Email address copied" : "Copy email address"
-                    }
-                  >
-                    {copied ? (
-                      <Check size={14} aria-hidden="true" />
-                    ) : (
-                      <Copy size={14} aria-hidden="true" />
-                    )}
-                    <span>{copied ? "Copied" : "Copy"}</span>
-                  </button>
+                      <button
+                        type="button"
+                        className="contact__copy-btn"
+                        onClick={handleCopyEmail}
+                        aria-label={
+                          copied ? "Email address copied" : "Copy email address"
+                        }
+                      >
+                        {copied ? (
+                          <Check size={14} aria-hidden="true" />
+                        ) : (
+                          <Copy size={14} aria-hidden="true" />
+                        )}
+                        <span>{copied ? "Copied" : "Copy"}</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <p className="contact__pending">
+                      <Mail size={16} aria-hidden="true" />
+                      <span>
+                        Email address not added yet — provide yours to link it
+                        here.
+                      </span>
+                    </p>
+                  )}
                 </div>
-              ) : (
-                <p className="contact__pending">
-                  <Mail size={16} aria-hidden="true" />
-                  <span>
-                    Email address not added yet — provide yours to link it here.
+
+                <div className="contact__channel">
+                  <span className="contact__channel-label">
+                    Social &amp; Email
                   </span>
-                </p>
-              )}
-            </div>
-
-            <a
-              href={github.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact__channel contact__channel--link"
-            >
-              <span className="contact__channel-label">{github.label}</span>
-              <span className="contact__channel-value">
-                <span className="contact__channel-left">
-                  <Github size={16} aria-hidden="true" />
-                  <span>Code & repositories</span>
-                </span>
-                <ArrowUpRight
-                  size={16}
-                  className="contact__arrow"
-                  aria-hidden="true"
-                />
-              </span>
-            </a>
-
-            <a
-              href={linkedin.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact__channel contact__channel--link"
-            >
-              <span className="contact__channel-label">{linkedin.label}</span>
-              <span className="contact__channel-value">
-                <span className="contact__channel-left">
-                  <Linkedin size={16} aria-hidden="true" />
-                  <span>Profile & updates</span>
-                </span>
-                <ArrowUpRight
-                  size={16}
-                  className="contact__arrow"
-                  aria-hidden="true"
-                />
-              </span>
-            </a>
-          </div>
+                  <p className="contact__social-note">
+                    Connect via GitHub, LinkedIn, Instagram, or email.
+                  </p>
+                  <div className="contact__social-bar">
+                    <SocialLinks />
+                  </div>
+                </div>
+              </div>
+            </GlassCard>
+          </Reveal>
 
           {/* Right: Single Elevated Glass Form Panel */}
           <Reveal>

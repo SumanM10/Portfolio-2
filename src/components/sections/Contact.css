@@ -9,11 +9,14 @@
   align-items: start;
 }
 
-/* Left: Hairline-Separated Direct Channels */
+/* Left: Hairline-Separated Direct Channels inside Glass Panel */
+.contact__channels-card {
+  height: 100%;
+}
+
 .contact__channels {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .contact__channel {
@@ -23,6 +26,15 @@
   padding-block: var(--space-5);
   border-bottom: 1px solid var(--border-subtle);
   transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.contact__channel:first-child {
+  padding-top: 0;
+}
+
+.contact__channel:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .contact__channel--link:hover {
@@ -92,6 +104,16 @@
 .contact__channel--link:hover .contact__arrow {
   color: var(--text-primary);
   transform: translate(2px, -2px);
+}
+
+.contact__social-note {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.contact__social-bar {
+  padding-top: var(--space-2);
 }
 
 .contact__copy-btn {
@@ -246,6 +268,7 @@
 }
 
 @media (max-width: 600px) {
+  .contact__channels-card,
   .contact__form-card {
     padding: var(--space-5);
   }

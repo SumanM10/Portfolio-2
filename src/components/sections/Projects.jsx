@@ -125,14 +125,14 @@ export function Projects() {
             })}
           </div>
         ) : (
-          <div className="projects__empty glass-surface--subtle">
+          <GlassCard padding="lg" className="projects__empty">
             <h3 className="projects__empty-title">
               {PROJECTS_CONTENT.emptyTitle}
             </h3>
             <p className="projects__empty-desc">
               {PROJECTS_CONTENT.emptyDescription}
             </p>
-          </div>
+          </GlassCard>
         )}
       </div>
     </section>

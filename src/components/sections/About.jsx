@@ -18,8 +18,8 @@ export function About() {
         />
 
         <div className="about__layout">
-          {/* Open-Canvas Editorial Prose */}
-          <div className="about__story">
+          {/* Frosted Glass Editorial Prose */}
+          <GlassCard padding="lg" className="about__story">
             <div className="about__prose">
               {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
                 <p key={index} className="about__paragraph">
@@ -38,7 +38,7 @@ export function About() {
                 <dd className="about__meta-value">{PROFILE.year}</dd>
               </div>
             </dl>
-          </div>
+          </GlassCard>
 
           {/* Single Hairline-Divided Glass Index */}
           <GlassCard padding="lg" className="about__pillars-card">

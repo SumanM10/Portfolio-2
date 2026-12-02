@@ -1,21 +1,14 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Github,
-  Linkedin,
-  Mail,
-} from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { PROFILE } from "../../data/profile";
 import { Button } from "../ui/Button";
 import { GlassCard } from "../ui/GlassCard";
+import { SocialLinks } from "../ui/SocialLinks";
 import "./Hero.css";
 
 /**
  * Editorial dark-glass hero introducing Suman Mahapatra.
  */
 export function Hero() {
-  const { github, linkedin } = PROFILE.socials;
-
   return (
     <section id="home" className="hero" aria-labelledby="hero-heading">
       <div className="container hero__container">
@@ -26,7 +19,11 @@ export function Hero() {
             {PROFILE.headline}
           </h1>
 
-          <p className="hero__subheadline">{PROFILE.subheadline}</p>
+          <p className="hero__subheadline">
+            Focused on{" "}
+            <span className="hero__highlight">software development</span> and
+            practical projects.
+          </p>
 
           <p className="hero__description">{PROFILE.description}</p>
 
@@ -50,30 +47,8 @@ export function Hero() {
             </Button>
           </div>
 
-          <div className="hero__socials" aria-label="Social profiles">
-            <a
-              href={github.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero__social-link"
-            >
-              <Github size={16} aria-hidden="true" />
-              <span>{github.label}</span>
-              <ArrowUpRight size={14} className="hero__social-arrow" aria-hidden="true" />
-            </a>
-
-            <span className="hero__social-sep" aria-hidden="true" />
-
-            <a
-              href={linkedin.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero__social-link"
-            >
-              <Linkedin size={16} aria-hidden="true" />
-              <span>{linkedin.label}</span>
-              <ArrowUpRight size={14} className="hero__social-arrow" aria-hidden="true" />
-            </a>
+          <div className="hero__socials">
+            <SocialLinks />
           </div>
         </div>
 

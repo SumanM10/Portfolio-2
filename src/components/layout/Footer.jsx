@@ -1,4 +1,4 @@
-import { ArrowUp, Github, Linkedin } from "lucide-react";
+import { ArrowUp, Github, Instagram, Linkedin } from "lucide-react";
 import { PROFILE } from "../../data/profile";
 import "./Footer.css";
 
@@ -7,7 +7,7 @@ import "./Footer.css";
  */
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const { github, linkedin } = PROFILE.socials;
+  const { github, linkedin, instagram } = PROFILE.socials;
 
   return (
     <footer className="footer">
@@ -35,6 +35,16 @@ export function Footer() {
           >
             <Linkedin size={16} aria-hidden="true" />
             <span>{linkedin.label}</span>
+          </a>
+
+          <a
+            href={instagram.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer__link"
+          >
+            <Instagram size={16} aria-hidden="true" />
+            <span>{instagram.label}</span>
           </a>
 
           <a href="#home" className="footer__top glass-surface--subtle">

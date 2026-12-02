@@ -119,6 +119,7 @@
 }
 
 @media (max-width: 600px) {
+  .about__story,
   .about__pillars-card {
     padding: var(--space-5);
   }

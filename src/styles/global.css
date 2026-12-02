@@ -14,13 +14,30 @@ body {
   letter-spacing: var(--tracking-body);
   overflow-x: hidden;
 
-  /* Quiet top ambient falloff so deep obsidian stays crisp */
-  background-image: radial-gradient(
-    ellipse 70% 36% at 50% -10%,
-    rgba(139, 158, 255, 0.045) 0%,
-    transparent 70%
-  );
+  /* Subtle electric violet, royal blue, and soft cyan atmospheric depth */
+  background-image:
+    radial-gradient(
+      ellipse 65% 36% at 24% -6%,
+      rgba(155, 140, 255, 0.065) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 56% 32% at 76% 2%,
+      rgba(100, 139, 255, 0.045) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 44% 26% at 52% 18%,
+      rgba(120, 223, 255, 0.025) 0%,
+      transparent 70%
+    );
   background-repeat: no-repeat;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: var(--z-base);
 }
 
 ::selection {
@@ -92,7 +109,7 @@ h3,
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-cyan);
 }
 
 .text-mono {
@@ -163,8 +180,11 @@ section[id] {
 
 .glass-surface--subtle {
   background-color: var(--glass-subtle-bg);
+  -webkit-backdrop-filter: var(--glass-subtle-blur);
+  backdrop-filter: var(--glass-subtle-blur);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  box-shadow: var(--specular-top), var(--shadow-sm);
 }
 
 /* Solid fallback where backdrop-filter is unsupported */

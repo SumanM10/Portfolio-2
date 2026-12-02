@@ -47,6 +47,17 @@
   margin-bottom: var(--space-5);
 }
 
+.hero__highlight {
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--accent-cyan) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .hero__description {
   font-size: var(--text-body-lg);
   line-height: var(--leading-relaxed);
@@ -64,44 +75,9 @@
   margin-bottom: var(--space-6);
 }
 
-/* Quiet Social Links */
+/* Circular Social Icons */
 .hero__socials {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
   padding-top: var(--space-1);
-}
-
-.hero__social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  color: var(--text-secondary);
-  transition: color var(--duration-fast) var(--ease-standard);
-}
-
-.hero__social-link:hover {
-  color: var(--text-primary);
-}
-
-.hero__social-arrow {
-  opacity: 0.55;
-  transition:
-    opacity var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-out);
-}
-
-.hero__social-link:hover .hero__social-arrow {
-  opacity: 1;
-  transform: translate(1px, -1px);
-}
-
-.hero__social-sep {
-  width: 1px;
-  height: 14px;
-  background-color: var(--border-default);
 }
 
 /* Framed Portrait */

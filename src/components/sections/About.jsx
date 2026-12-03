@@ -34,7 +34,7 @@ export function About() {
                 </div>
                 <div className="about__meta-item">
                   <dt className="about__meta-label">Standing</dt>
-                  <dd className="about__meta-value">{PROFILE.year}</dd>
+                  <dd className="about__meta-value">Second Year Student</dd>
                 </div>
                 <div className="about__meta-item">
                   <dt className="about__meta-label">Focus</dt>

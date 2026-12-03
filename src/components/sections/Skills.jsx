@@ -62,7 +62,10 @@ export function Skills() {
                       className="skill-card__icon"
                       aria-hidden="true"
                     />
-                    <span className="skill-card__name">{tech.name}</span>
+                    <div className="skill-card__info">
+                      <span className="skill-card__name">{tech.name}</span>
+                      <span className="skill-card__tag">{tech.tag}</span>
+                    </div>
                   </div>
                 </li>
               );
